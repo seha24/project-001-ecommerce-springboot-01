@@ -2,15 +2,29 @@ package com.seha.ecommerce.config;
 
 import com.seha.ecommerce.entity.Product;
 import com.seha.ecommerce.entity.ProductCategory;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.metamodel.EntityType;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.rest.core.config.RepositoryRestConfiguration;
 import org.springframework.data.rest.webmvc.config.RepositoryRestConfigurer;
 import org.springframework.http.HttpMethod;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
 
 @Configuration
 public class DataRestConfig implements RepositoryRestConfigurer {
+
+    private EntityManager entityManager;
+
+    @Autowired
+    public DataRestConfig(EntityManager entityManager) {
+        this.entityManager = entityManager;
+    }
 
     @Override
     public void configureRepositoryRestConfiguration(RepositoryRestConfiguration config, CorsRegistry cors) {
@@ -37,6 +51,27 @@ public class DataRestConfig implements RepositoryRestConfigurer {
                 .withCollectionExposure((metdata, httpMethods)
                         -> httpMethods.disable(unsupportedActions1));
 
+
+        //method to expose the ids
+        exposeId(config);
+
+    }
+
+    private void exposeId(RepositoryRestConfiguration config) {
+        // ---1 get a list of all entity classes from the entityManager
+        Set<EntityType<?>> entities = entityManager.getMetamodel().getEntities();
+
+        //---2 create an array of the entities type
+        List<Class> entityClasses = new ArrayList<>();
+
+        // ---3 fill the array with the entities type
+        for (var entity : entities){
+            entityClasses.add(entity.getJavaType());
+        }
+
+        // ---4 expose the entity ids for the array of entity/domain types
+        Class[] domainTypes = entityClasses.toArray(new Class[0]);
+        config.exposeIdsFor(domainTypes); //array of classes to expose the ids for
 
     }
 }
