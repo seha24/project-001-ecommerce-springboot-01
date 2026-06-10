@@ -1,7 +1,9 @@
 package com.seha.ecommerce.config;
 
+import com.seha.ecommerce.entity.Country;
 import com.seha.ecommerce.entity.Product;
 import com.seha.ecommerce.entity.ProductCategory;
+import com.seha.ecommerce.entity.State;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.metamodel.EntityType;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,26 +37,30 @@ public class DataRestConfig implements RepositoryRestConfigurer {
                                             HttpMethod.DELETE};
 
         //disable http methods for Product (put,post,delete) [for a simple item or a collection], which make it read only
-        config.getExposureConfiguration()
-                .forDomainType(Product.class)
-                .withItemExposure((metdata, httpMethods)
-                        -> httpMethods.disable(unsupportedActions1))
-                .withCollectionExposure((metdata, httpMethods)
-                        -> httpMethods.disable(unsupportedActions1));
-
+        disableHttpMethods(Product.class, config, unsupportedActions1);
 
         //disable http methods for ProductCategory (put,post,delete) [for a simple item or a collection], which make it read only
-        config.getExposureConfiguration()
-                .forDomainType(ProductCategory.class)
-                .withItemExposure((metdata, httpMethods)
-                        -> httpMethods.disable(unsupportedActions1))
-                .withCollectionExposure((metdata, httpMethods)
-                        -> httpMethods.disable(unsupportedActions1));
+        disableHttpMethods(ProductCategory.class, config, unsupportedActions1);
+
+        //disable http methods for Country (put,post,delete) [for a simple item or a collection], which make it read only
+        disableHttpMethods(Country.class, config, unsupportedActions1);
+
+        //disable http methods for State (put,post,delete) [for a simple item or a collection], which make it read only
+        disableHttpMethods(State.class, config, unsupportedActions1);
 
 
         //method to expose the ids
         exposeId(config);
 
+    }
+
+    private static void disableHttpMethods(Class aClass, RepositoryRestConfiguration config, HttpMethod[] unsupportedActions1) {
+        config.getExposureConfiguration()
+                .forDomainType(aClass)
+                .withItemExposure((metdata, httpMethods)
+                        -> httpMethods.disable(unsupportedActions1))
+                .withCollectionExposure((metdata, httpMethods)
+                        -> httpMethods.disable(unsupportedActions1));
     }
 
     private void exposeId(RepositoryRestConfiguration config) {
