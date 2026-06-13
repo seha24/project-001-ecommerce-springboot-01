@@ -54,7 +54,7 @@ public class CheckoutServiceImpl implements  CheckoutService{
             //customer with email to check already exist in db
             customer = customerFromDB;
         }
-        
+
 
         customer.add(order);
 
