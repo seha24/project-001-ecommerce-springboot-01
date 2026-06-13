@@ -43,6 +43,19 @@ public class CheckoutServiceImpl implements  CheckoutService{
 
         //populate customer with order
         Customer customer = purchase.getCustomer();
+
+        // --- refactor: check if the customer email already exist in database
+        String emailToCheck = customer.getEmail();
+
+        // --- return the customer or null if the email is new
+        Customer customerFromDB = customerRepository.findByEmail(emailToCheck);
+
+        if (customerFromDB != null){
+            //customer with email to check already exist in db
+            customer = customerFromDB;
+        }
+        
+
         customer.add(order);
 
         //save to the database
