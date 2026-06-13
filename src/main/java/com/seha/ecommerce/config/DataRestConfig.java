@@ -39,7 +39,8 @@ public class DataRestConfig implements RepositoryRestConfigurer {
 
         HttpMethod[] unsupportedActions1 = {HttpMethod.PUT,
                                             HttpMethod.POST,
-                                            HttpMethod.DELETE};
+                                            HttpMethod.DELETE,
+                                            HttpMethod.PATCH};
 
         //disable http methods for Product (put,post,delete) [for a simple item or a collection], which make it read only
         disableHttpMethods(Product.class, config, unsupportedActions1);
