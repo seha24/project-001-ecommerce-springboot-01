@@ -1,9 +1,6 @@
 package com.seha.ecommerce.config;
 
-import com.seha.ecommerce.entity.Country;
-import com.seha.ecommerce.entity.Product;
-import com.seha.ecommerce.entity.ProductCategory;
-import com.seha.ecommerce.entity.State;
+import com.seha.ecommerce.entity.*;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.metamodel.EntityType;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,17 +39,21 @@ public class DataRestConfig implements RepositoryRestConfigurer {
                                             HttpMethod.DELETE,
                                             HttpMethod.PATCH};
 
-        //disable http methods for Product (put,post,delete) [for a simple item or a collection], which make it read only
+        //disable http methods for Product (put,post,delete,patch) [for a simple item or a collection], which make it read only
         disableHttpMethods(Product.class, config, unsupportedActions1);
 
-        //disable http methods for ProductCategory (put,post,delete) [for a simple item or a collection], which make it read only
+        //disable http methods for ProductCategory (put,post,delete,patch) [for a simple item or a collection], which make it read only
         disableHttpMethods(ProductCategory.class, config, unsupportedActions1);
 
-        //disable http methods for Country (put,post,delete) [for a simple item or a collection], which make it read only
+        //disable http methods for Country (put,post,delete,patch) [for a simple item or a collection], which make it read only
         disableHttpMethods(Country.class, config, unsupportedActions1);
 
-        //disable http methods for State (put,post,delete) [for a simple item or a collection], which make it read only
+        //disable http methods for State (put,post,delete,patch) [for a simple item or a collection], which make it read only
         disableHttpMethods(State.class, config, unsupportedActions1);
+
+        //disable http methods for Order (put,post,delete,patch) [for a simple item or a collection], which make it read only
+        disableHttpMethods(Order.class, config, unsupportedActions1);
+
 
 
         //method to expose the ids
