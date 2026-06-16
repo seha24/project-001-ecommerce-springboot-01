@@ -12,6 +12,12 @@ import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 @RepositoryRestResource
 public interface OrderRepository extends JpaRepository<Order,Long> {
 
+
+
     //--- query created by spring data rest: SELECT * FROM orders LEFT OUTER JOIN ON orders.customer_id=customer.id WHERE customer.email=:email
-    Page<Order> findByCustomerEmail(@Param("email") String email, Pageable pageable);
+    //Page<Order> findByCustomerEmail(@Param("email") String email, Pageable pageable);
+
+    //--- query created by spring data rest:
+    // SELECT * FROM orders LEFT OUTER JOIN ON orders.customer_id=customer.id WHERE customer.email=:email ORDER BY orders.date_creadted DESC
+    Page<Order> findByCustomerEmailOrderByDateCreatedDesc(@Param("email") String email, Pageable pageable);
 }

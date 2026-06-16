@@ -37,3 +37,7 @@ build/
 
 ### application-local###
 application-local.properties
+
+
+### certification###
+seha-keystore.p12
