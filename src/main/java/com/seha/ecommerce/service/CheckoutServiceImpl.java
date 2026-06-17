@@ -1,17 +1,22 @@
 package com.seha.ecommerce.service;
 
 import com.seha.ecommerce.dao.CustomerRepository;
+import com.seha.ecommerce.dto.PaymentInfo;
 import com.seha.ecommerce.dto.Purchase;
 import com.seha.ecommerce.dto.PurchaseResponse;
 import com.seha.ecommerce.entity.Customer;
 import com.seha.ecommerce.entity.Order;
 import com.seha.ecommerce.entity.OrderItem;
+import com.stripe.model.PaymentIntent;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import java.util.Set;
-import java.util.UUID;
+import com.stripe.Stripe;
+import com.stripe.exception.StripeException;
+
+import java.util.*;
 
 @Service
 public class CheckoutServiceImpl implements  CheckoutService{
@@ -19,8 +24,13 @@ public class CheckoutServiceImpl implements  CheckoutService{
     private CustomerRepository customerRepository;
 
     @Autowired
-    public CheckoutServiceImpl(CustomerRepository customerRepository) {
+    public CheckoutServiceImpl(CustomerRepository customerRepository,
+                               @Value("${stripe.key.secret}" )String secretKey)
+    {
         this.customerRepository = customerRepository;
+
+        //
+        Stripe.apiKey = secretKey;
     }
 
     @Override
@@ -64,6 +74,24 @@ public class CheckoutServiceImpl implements  CheckoutService{
 
         //return a purchaseResponse
         return new PurchaseResponse(orderTrackingNumber);
+    }
+
+
+    @Override
+    public PaymentIntent createPaymentIntent(PaymentInfo paymentInfo) throws StripeException {
+
+        List<String> paymentMethodTypes = new ArrayList<>();
+        paymentMethodTypes.add("card");
+
+        Map<String,Object> params = new HashMap<>();
+        params.put("amount", paymentInfo.getAmount());
+        params.put("currency", paymentInfo.getCurrency());
+        params.put("payment_method_types", paymentMethodTypes);
+
+
+        //communication with stripe backend server happens, and return a PaymentIntent object
+        //the PaymentIntent object contains the client secret, that the angular client need
+        return PaymentIntent.create(params);
     }
 
     private String generateOrderTrackingNumber() {
