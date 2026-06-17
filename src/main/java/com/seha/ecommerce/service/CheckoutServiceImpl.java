@@ -87,6 +87,8 @@ public class CheckoutServiceImpl implements  CheckoutService{
         params.put("amount", paymentInfo.getAmount());
         params.put("currency", paymentInfo.getCurrency());
         params.put("payment_method_types", paymentMethodTypes);
+	    params.put("description", "purchase from seha ecommerce");
+	    params.put("receipt_email", paymentInfo.getReceiptEmail());
 
 
         //communication with stripe backend server happens, and return a PaymentIntent object
